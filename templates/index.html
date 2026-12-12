@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<title>GameZone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10182b;color:white;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#f5c75e}
+.profile{background:#202d48;padding:10px 15px;border-radius:20px}
+main{padding:15px;max-width:600px;margin:auto}
+h2{font-size:21px}
+.balance{background:linear-gradient(120deg,#263d65,#172640);padding:22px;border-radius:22px;text-align:center;margin:15px 0}
+.coins{font-size:32px;color:#ffd36b;font-weight:bold;margin:12px}
+.city{height:220px;border-radius:24px;background:linear-gradient(#263f60,#17243b);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.building{font-size:100px;filter:drop-shadow(0 12px 8px #0008)}
+.city-label{position:absolute;bottom:15px;background:#10182bcc;padding:9px 18px;border-radius:20px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.stat{background:#202d48;padding:17px;border-radius:17px;text-align:center}
+.stat strong{display:block;color:#70d9c0;font-size:20px;margin-top:8px}
+.shop{background:#202d48;padding:20px;border-radius:20px;margin-top:18px}
+.shop-icon{text-align:center;font-size:65px;margin:12px}
+button{border:0;border-radius:14px;padding:16px;width:100%;font-size:17px;font-weight:bold;background:linear-gradient(100deg,#f6c65b,#ed9d39);color:#182033;margin-top:12px}
+button:active{transform:scale(.98)}
+.note{text-align:center;color:#aab8cf;font-size:12px;margin:22px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">👑 GameZone</div>
+<div class="profile">بازیکن مهمان 👤</div>
+</header>
+<main>
+<h2>به شهر خودت خوش آمدی!</h2>
+<section class="balance">
+<div>💰 موجودی سکه‌ها</div>
+<div class="coins" id="coins">در حال بارگذاری...</div>
+<div>درآمد ساعتی: <span id="income">...</span> سکه</div>
+</section>
+<section class="city">
+<div class="building">🏙️</div>
+<div class="city-label">شهر در حال توسعه تو</div>
+</section>
+<section class="stats">
+<div class="stat">سطح فروشگاه<strong id="level">۱</strong></div>
+<div class="stat">درآمد در ساعت<strong id="hourly">۱۰</strong></div>
+</section>
+<section class="shop">
+<h2>🏪 فروشگاه مرکزی</h2>
+<div class="shop-icon">🏬</div>
+<p style="text-align:center">فروشگاهت را ارتقا بده تا درآمد بیشتری کسب کنی.</p>
+<div style="text-align:center">هزینه ارتقا: <b id="cost">۵۰۰</b> سکه</div>
+<button id="upgrade">ارتقای فروشگاه 🚀</button>
+<p id="message" style="text-align:center"></p>
+</section>
+<p class="note">نسخه آزمایشی GameZone</p>
+</main>
+<script>
+const fa = n => Number(n).toLocaleString('fa-IR');
+async function refresh(){
+  try{
+    const r=await fetch('/api/state');
+    const d=await r.json();
+    document.getElementById('coins').textContent=fa(d.coins);
+    document.getElementById('level').textContent=fa(d.level);
+    document.getElementById('income').textContent=fa(d.income);
+    document.getElementById('hourly').textContent=fa(d.income);
+    document.getElementById('cost').textContent=fa(d.upgrade_cost);
+  }catch(e){
+    document.getElementById('message').textContent='ارتباط با بازی برقرار نشد.';
+  }
+}
+document.getElementById('upgrade').onclick=async()=>{
+  const b=document.getElementById('upgrade');
+  b.disabled=true;
+  try{
+    const r=await fetch('/api/upgrade',{method:'POST'});
+    const d=await r.json();
+    document.getElementById('message').textContent=
+      d.success?'🎉 فروشگاه ارتقا پیدا کرد!':(d.message||'خطا در ارتقا');
+    await refresh();
+  }catch(e){
+    document.getElementById('message').textContent='خطا در ارتباط با سرور';
+  }
+  b.disabled=false;
+};
+refresh();
+setInterval(refresh,10000);
+</script>
+</body>
+</html>
