@@ -3,358 +3,288 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10182b">
-<title>GameZone - شهر من</title>
+<title>GameZone | شهر من</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#10182b;color:#fff;font-family:Tahoma,Arial,sans-serif}
-header{padding:18px;background:#192641;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#ffd76b}
-.container{max-width:900px;margin:auto;padding:14px}
+header{padding:17px;background:#192641;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#f5c75e}
+header small{color:#aabbd8}
+.container{max-width:950px;margin:auto;padding:16px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .stat{background:#202f4c;border-radius:14px;padding:13px;text-align:center}
-.stat small{color:#aabbd8}
-.stat strong{display:block;font-size:19px;margin-top:8px;color:#ffd76b}
-.scene{height:360px;background:linear-gradient(#65b8e9 0%,#b5e3ee 58%,#528c62 59%,#315d42 100%);border-radius:20px;overflow:hidden;position:relative;margin-top:15px}
-#city{width:100%;height:100%;display:block}
-.scene-label{position:absolute;top:12px;right:12px;background:#10182bcc;padding:9px 13px;border-radius:12px}
-.panel{background:#1b2944;border-radius:17px;padding:16px;margin-top:14px}
+.stat small{color:#aabbd8;font-size:12px}
+.stat strong{display:block;font-size:19px;margin-top:8px;color:#ffd36b}
+.section{background:#192641;border-radius:17px;padding:16px;margin-top:17px}
 h2{font-size:18px;margin:0 0 14px}
-.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-button{border:0;border-radius:12px;padding:14px 8px;font-size:14px;font-weight:bold;background:linear-gradient(135deg,#ffd76b,#f39b42);color:#18233a;cursor:pointer}
-button:active{transform:scale(.97)}
-button.secondary{background:#344968;color:white}
+.city{height:270px;position:relative;overflow:hidden;border-radius:15px;background:linear-gradient(#65b8e9 0 43%,#8acb82 43% 100%)}
+.sun{position:absolute;top:20px;left:25px;width:45px;height:45px;border-radius:50%;background:#ffe58a;box-shadow:0 0 35px #ffe58a}
+.ground{position:absolute;bottom:-75px;left:50%;width:360px;height:260px;transform:translateX(-50%) rotateX(58deg) rotateZ(45deg);background:#c9b88c;border:5px solid #e6d5aa}
+.road{position:absolute;top:105px;left:-30px;width:120%;height:28px;background:#737e87;transform:rotate(-12deg);border-top:4px solid #b7c0c6;border-bottom:4px solid #b7c0c6}
+.building{position:absolute;width:72px;height:80px;bottom:85px;display:flex;align-items:center;justify-content:center;font-size:38px;filter:drop-shadow(7px 8px 2px #31435b)}
+.b1{left:16%;bottom:89px}
+.b2{left:40%;bottom:112px}
+.b3{left:65%;bottom:83px}
+.city-label{position:absolute;bottom:12px;right:12px;background:#17243bdc;padding:8px 12px;border-radius:9px;font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button{border:0;border-radius:11px;padding:13px 10px;background:linear-gradient(135deg,#f6cf70,#e99c35);color:#18233a;font-weight:bold;font-size:14px;cursor:pointer}
 button:disabled{opacity:.5}
-.buildings{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.building{background:#263957;padding:12px;border-radius:12px}
-.building span{font-size:25px}
-.building strong{display:block;margin-top:5px}
-#message{margin-top:12px;color:#ffd76b;text-align:center;min-height:22px}
-table{width:100%;border-collapse:collapse}
-td{padding:10px;border-bottom:1px solid #35445e}
-footer{text-align:center;color:#8da0bf;padding:20px;font-size:12px}
-@media(max-width:420px){.stat strong{font-size:15px}.scene{height:300px}}
+button.secondary{background:#344968;color:white}
+.build-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.build-card{background:#243653;border-radius:13px;padding:13px;text-align:center}
+.build-card .emoji{font-size:34px}
+.build-card strong{display:block;margin:7px}
+.build-card small{display:block;color:#b8c7dc;margin-bottom:10px}
+.build-card button{width:100%;font-size:12px}
+.list{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #34445e;font-size:13px}
+.message{margin-top:12px;padding:12px;border-radius:10px;background:#263b59;color:#fff;text-align:center;display:none}
+footer{text-align:center;color:#8395b2;font-size:11px;padding:25px}
+@media(max-width:420px){.stat strong{font-size:15px}.stat{padding:10px 4px}.build-grid{grid-template-columns:1fr 1fr}.city{height:240px}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">🏙️ GameZone</div>
- <div>نسخه شهرساز</div>
+  <div>
+    <div class="logo">🎮 GameZone</div>
+    <small>امپراتوری خودت را بساز</small>
+  </div>
+  <div>🏙️ شهر من</div>
 </header>
 
 <main class="container">
- <section class="stats">
-  <div class="stat"><small>💰 موجودی</small><strong id="coins">...</strong></div>
-  <div class="stat"><small>📈 درآمد در ساعت</small><strong id="income">...</strong></div>
-  <div class="stat"><small>⭐ سطح شهر</small><strong id="level">...</strong></div>
- </section>
 
- <section class="scene">
-  <div class="scene-label">🌆 شهر من</div>
-  <canvas id="city"></canvas>
- </section>
-
- <section class="panel">
-  <h2>🏗️ مدیریت شهر</h2>
-  <div class="buttons">
-   <button onclick="build('shop')">🏪 فروشگاه - ۵۰۰</button>
-   <button onclick="build('restaurant')">🍔 رستوران - ۱۵۰۰</button>
-   <button onclick="build('factory')">🏭 کارخانه - ۴۰۰۰</button>
-   <button onclick="build('hotel')">🏨 هتل - ۸۰۰۰</button>
-   <button class="secondary" onclick="upgrade()">⬆️ ارتقای فروشگاه</button>
-   <button class="secondary" onclick="expand()">🌳 خرید زمین جدید</button>
+  <div class="stats">
+    <div class="stat">
+      <small>💰 موجودی</small>
+      <strong id="coins">...</strong>
+    </div>
+    <div class="stat">
+      <small>📈 درآمد ساعتی</small>
+      <strong id="income">...</strong>
+    </div>
+    <div class="stat">
+      <small>⭐ سطح شهر</small>
+      <strong id="level">...</strong>
+    </div>
   </div>
-  <div id="message"></div>
- </section>
 
- <section class="panel">
-  <h2>🏘️ ساختمان‌های شهر</h2>
-  <div class="buildings" id="buildings">
-   <div class="building">در حال بارگذاری...</div>
-  </div>
- </section>
+  <section class="section">
+    <h2>🌆 شهر سه‌بعدی من</h2>
+    <div class="city">
+      <div class="sun"></div>
+      <div class="ground"></div>
+      <div class="road"></div>
+      <div id="cityBuildings"></div>
+      <div class="city-label">🏙️ امپراتوری GameZone</div>
+    </div>
+    <div class="actions" style="margin-top:13px">
+      <button onclick="upgrade()">⬆️ ارتقای فروشگاه</button>
+      <button class="secondary" onclick="expand()">🌍 خرید زمین جدید</button>
+    </div>
+    <div class="message" id="message"></div>
+  </section>
 
- <section class="panel">
-  <h2>🏆 جدول برترین شهرسازان</h2>
-  <table><tbody id="ranking">
-   <tr><td>در حال دریافت اطلاعات...</td></tr>
-  </tbody></table>
- </section>
+  <section class="section">
+    <h2>🏗️ ساخت کسب‌وکار جدید</h2>
+    <div class="build-grid">
+      <div class="build-card">
+        <div class="emoji">🏪</div>
+        <strong>فروشگاه</strong>
+        <small>هزینه: ۵۰۰ سکه</small>
+        <button onclick="build('shop')">ساخت فروشگاه</button>
+      </div>
+      <div class="build-card">
+        <div class="emoji">☕</div>
+        <strong>کافه</strong>
+        <small>هزینه: ۱۵۰۰ سکه</small>
+        <button onclick="build('cafe')">ساخت کافه</button>
+      </div>
+      <div class="build-card">
+        <div class="emoji">🏬</div>
+        <strong>مرکز خرید</strong>
+        <small>هزینه: ۵۰۰۰ سکه</small>
+        <button onclick="build('market')">ساخت مرکز خرید</button>
+      </div>
+      <div class="build-card">
+        <div class="emoji">🏨</div>
+        <strong>هتل</strong>
+        <small>هزینه: ۱۵۰۰۰ سکه</small>
+        <button onclick="build('hotel')">ساخت هتل</button>
+      </div>
+      <div class="build-card">
+        <div class="emoji">🏙️</div>
+        <strong>برج تجاری</strong>
+        <small>هزینه: ۵۰۰۰۰ سکه</small>
+        <button onclick="build('tower')">ساخت برج</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🏢 ساختمان‌های شهر من</h2>
+    <div id="buildingList">در حال بارگذاری...</div>
+    <div class="list">
+      <span>🌳 زمین‌های تحت مالکیت</span>
+      <strong id="land">...</strong>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🏆 جدول برترین بازیکنان</h2>
+    <div id="leaderboard">در حال دریافت اطلاعات...</div>
+  </section>
+
 </main>
 
-<footer>GameZone © شهر خودت را بساز و توسعه بده</footer>
+<footer>GameZone © 2026 | امپراتوری خودت را بساز</footer>
 
 <script>
-const icons={
- shop:"🏪",
- restaurant:"🍔",
- factory:"🏭",
- hotel:"🏨"
-};
+const $ = id => document.getElementById(id);
 
-let playerId=localStorage.getItem("gamezone_player");
-
-if(!playerId){
- playerId=crypto.randomUUID();
- localStorage.setItem("gamezone_player",playerId);
+function number(value){
+  return Number(value || 0).toLocaleString('fa-IR');
 }
 
-async function api(url,data){
- const response=await fetch(url,{
-  method:"POST",
-  headers:{"Content-Type":"application/json"},
-  body:JSON.stringify(data)
- });
- const result=await response.json();
- if(!response.ok || result.success===false){
-  throw new Error(result.message || "خطا در ارتباط با سرور");
- }
- return result;
+function showMessage(message){
+  const box = $("message");
+  box.textContent = message;
+  box.style.display = "block";
+  setTimeout(()=>box.style.display="none",3500);
 }
 
-function message(text){
- document.getElementById("message").textContent=text;
+async function api(url, data){
+  const options = data ? {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(data)
+  } : {};
+
+  const response = await fetch(url,options);
+  const result = await response.json();
+
+  if(!response.ok){
+    throw new Error(result.message || "خطا در ارتباط با سرور");
+  }
+  return result;
 }
 
-async function startGame(){
- try{
-  await api("/api/start",{
-   player_id:playerId,
-   name:"شهرساز"
-  });
-  await refresh();
-  await leaderboard();
- }catch(error){
-  message("اتصال ناموفق: "+error.message);
- }
-}
+async function loadGame(){
+  try{
+    const data = await api("/api/state");
 
-async function refresh(){
- const response=await fetch("/api/state/"+encodeURIComponent(playerId));
- const data=await response.json();
+    $("coins").textContent = number(data.coins);
+    $("income").textContent = number(data.income);
+    $("level").textContent = number(data.level);
+    $("land").textContent = number(data.land);
 
- if(!response.ok || !data.success){
-  throw new Error(data.message || "خطا در دریافت شهر");
- }
+    const list = $("buildingList");
+    list.innerHTML = "";
 
- document.getElementById("coins").textContent=
-  Number(data.coins).toLocaleString("fa-IR");
+    const icons = {
+      shop:"🏪",
+      cafe:"☕",
+      market:"🏬",
+      hotel:"🏨",
+      tower:"🏙️"
+    };
 
- document.getElementById("income").textContent=
-  Number(data.income).toLocaleString("fa-IR");
+    data.buildings.forEach(item=>{
+      const row = document.createElement("div");
+      row.className = "list";
 
- document.getElementById("level").textContent=
-  Number(data.level).toLocaleString("fa-IR");
+      const name = document.createElement("span");
+      name.textContent =
+        (icons[item.type] || "🏢") + " " +
+        item.name + " - سطح " + number(item.level);
 
- const container=document.getElementById("buildings");
- container.replaceChildren();
+      const income = document.createElement("strong");
+      income.textContent = number(item.income) + " سکه/ساعت";
 
- data.buildings.forEach(building=>{
-  const item=document.createElement("div");
-  item.className="building";
+      row.append(name,income);
+      list.appendChild(row);
+    });
 
-  const icon=document.createElement("span");
-  icon.textContent=icons[building.kind] || "🏢";
+    const city = $("cityBuildings");
+    city.innerHTML = "";
 
-  const name=document.createElement("strong");
-  name.textContent=building.kind;
+    data.buildings.slice(0,3).forEach((item,index)=>{
+      const building = document.createElement("div");
+      building.className = "building b" + (index+1);
+      building.textContent = icons[item.type] || "🏢";
+      city.appendChild(building);
+    });
 
-  const level=document.createElement("div");
-  level.textContent="سطح "+building.level;
-
-  item.append(icon,name,level);
-  container.appendChild(item);
- });
-
- drawCity(data.buildings);
-}
-
-async function build(kind){
- try{
-  const result=await api("/api/build",{
-   player_id:playerId,
-   kind:kind
-  });
-  message(result.message);
-  await refresh();
- }catch(error){
-  message(error.message);
- }
+  }catch(error){
+    showMessage("خطا در دریافت اطلاعات: " + error.message);
+  }
 }
 
 async function upgrade(){
- try{
-  const result=await api("/api/upgrade",{
-   player_id:playerId
-  });
-  message(result.message);
-  await refresh();
- }catch(error){
-  message(error.message);
- }
+  try{
+    const result = await api("/api/upgrade",{});
+    showMessage(result.message);
+    await loadGame();
+  }catch(error){
+    showMessage(error.message);
+  }
+}
+
+async function build(type){
+  try{
+    const result = await api("/api/build",{type});
+    showMessage(result.message);
+    await loadGame();
+  }catch(error){
+    showMessage(error.message);
+  }
 }
 
 async function expand(){
- try{
-  const result=await api("/api/expand",{
-   player_id:playerId
-  });
-  message(result.message);
-  await refresh();
- }catch(error){
-  message(error.message);
- }
+  try{
+    const result = await api("/api/expand",{});
+    showMessage(result.message);
+    await loadGame();
+  }catch(error){
+    showMessage(error.message);
+  }
 }
 
-async function leaderboard(){
- try{
-  const response=await fetch("/api/leaderboard");
-  const players=await response.json();
-  const body=document.getElementById("ranking");
-  body.replaceChildren();
+async function loadLeaderboard(){
+  try{
+    const data = await api("/api/leaderboard");
+    const box = $("leaderboard");
+    box.innerHTML = "";
 
-  players.forEach((player,index)=>{
-   const row=document.createElement("tr");
-   const rank=document.createElement("td");
-   const name=document.createElement("td");
-   const coins=document.createElement("td");
+    data.forEach((player,index)=>{
+      const row = document.createElement("div");
+      row.className = "list";
 
-   rank.textContent=["🥇","🥈","🥉"][index] || (index+1);
-   name.textContent=player.name;
-   coins.textContent=Number(player.coins).toLocaleString("fa-IR")+" 🪙";
+      const name = document.createElement("span");
+      name.textContent =
+        ["🥇","🥈","🥉"][index] || "🏅";
+      name.textContent += " " + player.player;
 
-   row.append(rank,name,coins);
-   body.appendChild(row);
-  });
- }catch(error){
-  console.log(error);
- }
+      const score = document.createElement("strong");
+      score.textContent = number(player.coins) + " سکه";
+
+      row.append(name,score);
+      box.appendChild(row);
+    });
+  }catch(error){
+    $("leaderboard").textContent = "فعلاً جدول رتبه‌بندی در دسترس نیست.";
+  }
 }
 
-// نمایش شهر سه‌بعدی با Three.js
-</script>
-
-<script type="module">
-import * as THREE from
-"https://unpkg.com/three@0.160.0/build/three.module.js";
-
-const canvas=document.getElementById("city");
-let renderer,scene,camera,cityGroup;
-
-function drawCity(buildings=[]){
- if(!renderer){
-  scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x87ceeb);
-
-  camera=new THREE.PerspectiveCamera(
-   38,canvas.clientWidth/canvas.clientHeight,0.1,100
-  );
-  camera.position.set(10,12,15);
-  camera.lookAt(0,0,0);
-
-  renderer=new THREE.WebGLRenderer({
-   canvas:canvas,
-   antialias:true
-  });
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  renderer.shadowMap.enabled=true;
-
-  scene.add(new THREE.HemisphereLight(0xffffff,0x557755,2));
-
-  const sun=new THREE.DirectionalLight(0xffffff,2);
-  sun.position.set(8,15,10);
-  sun.castShadow=true;
-  scene.add(sun);
-
-  cityGroup=new THREE.Group();
-  scene.add(cityGroup);
-
-  const ground=new THREE.Mesh(
-   new THREE.BoxGeometry(15,.4,15),
-   new THREE.MeshStandardMaterial({color:0x55965b})
-  );
-  ground.position.y=-.3;
-  ground.receiveShadow=true;
-  cityGroup.add(ground);
-
-  const road=new THREE.Mesh(
-   new THREE.BoxGeometry(15,.08,1.3),
-   new THREE.MeshStandardMaterial({color:0x555b62})
-  );
-  road.position.y=-.05;
-  cityGroup.add(road);
- }
-
- cityGroup.children.slice(2).forEach(obj=>{
-  cityGroup.remove(obj);
- });
-
- const colors=[0xffbd69,0x72b7e9,0xf28d85,0xb59ae8];
-
- buildings.forEach((building,index)=>{
-  const x=(index%3-1)*3.5;
-  const z=(Math.floor(index/3)-1)*3.5;
-
-  const height=1.2+building.level*.55;
-  const color=colors[index%colors.length];
-
-  const base=new THREE.Mesh(
-   new THREE.BoxGeometry(2,height,2),
-   new THREE.MeshStandardMaterial({color:color})
-  );
-
-  base.position.set(x,height/2,z);
-  base.castShadow=true;
-  base.receiveShadow=true;
-  cityGroup.add(base);
-
-  const roof=new THREE.Mesh(
-   new THREE.ConeGeometry(1.5,.9,4),
-   new THREE.MeshStandardMaterial({color:0x394b6a})
-  );
-  roof.position.set(x,height+.45,z);
-  roof.rotation.y=Math.PI/4;
-  cityGroup.add(roof);
- });
-
- renderer.setSize(canvas.clientWidth,canvas.clientHeight);
- renderer.render(scene,camera);
-}
-
-function animate(){
- requestAnimationFrame(animate);
- if(renderer){
-  renderer.render(scene,camera);
- }
-}
-animate();
-
-window.addEventListener("resize",()=>{
- if(renderer){
-  camera.aspect=canvas.clientWidth/canvas.clientHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(canvas.clientWidth,canvas.clientHeight);
- }
-});
-
-window.drawCity=drawCity;
-</script>
-
-<script>
-function drawCity(buildings){
- if(window.drawCity){
-  window.drawCity(buildings);
- }
-}
-
-startGame();
-setInterval(()=>{
- refresh().catch(error=>message(error.message));
- leaderboard();
-},30000);
+loadGame();
+loadLeaderboard();
+setInterval(loadGame,30000);
+setInterval(loadLeaderboard,60000);
 </script>
 </body>
 </html>
+
 
 
